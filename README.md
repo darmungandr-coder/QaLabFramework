@@ -1,12 +1,12 @@
 # QA Engineering Lab
 
-QA Engineering Lab is a hands-on project for learning QA automation and DevOps with InvenTree. The goal is to practice deploying a web application locally and on a remote server, designing and automating tests, and running those tests as part of a delivery pipeline.
-
-This repository contains the test framework, built with TypeScript, Playwright Test, and Node.js. The application source lives in a separate repository, so the tests can be developed and run independently of the application build. [QaLab application repository](https://github.com/darmungandr-coder/QaLab)
+I started this project to learn how to build a test automation framework from scratch. I use Playwright Test and TypeScript to check InvenTree through its web UI and REST API. As the framework grows, I want to take a change all the way from a local regression test to a deployment check in CI.
 
 ## Why InvenTree
 
-InvenTree is an open-source inventory management system for tracking parts, stock, purchases, sales, and manufacturing orders. It has a React and TypeScript frontend, a REST API built with Python, Django, and Django REST Framework, a database, and a background worker. This makes it possible to test the same workflow at multiple layers. For example, you can receive stock through the UI, check the updated quantity through the API, and verify the corresponding data in a test PostgreSQL database. [Upstream InvenTree project](https://github.com/inventree/InvenTree)
+InvenTree tracks parts, stock, and orders. I maintain a fork so I can change a workflow, introduce a regression on purpose, and see whether the tests explain what broke. The fork contains the application I deploy. This repository contains the tests I run against it. [QaLab application fork](https://github.com/darmungandr-coder/QaLab) · [Upstream InvenTree](https://github.com/inventree/InvenTree)
+
+For example, receiving five units of a part should increase its stock by five. That gives me a scenario to design across layers: record the receipt in the browser, read the quantity back through the API, and investigate the Python/Django backend if the values disagree. Later I can use k6 to measure how quickly the API returns that quantity under load and run the same functional checks after a deployment.
 
 ## Local and remote environments
 
@@ -26,7 +26,7 @@ The smoke checks are in [tests/smoke](tests/smoke), and the functional UI tests 
 
 ## Running the tests
 
-Start a local InvenTree instance, then install the dependencies and run the checks from the root of this repository.
+Start the InvenTree application at `http://localhost:8000`. From the root of QaLabFramework, install the Node.js dependencies and Chromium, then run the checks:
 
 ```bash
 npm ci
